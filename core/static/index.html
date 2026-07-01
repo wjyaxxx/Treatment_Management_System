@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>智能排班与诊室服务管理子系统</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">医</div>
+        <div>
+          <h1>智能排班与诊室服务</h1>
+          <p>面向患者体验的门诊调度</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav active" data-view="patient">患者智能服务</button>
+        <button class="nav" data-view="schedule">智能排班</button>
+        <button class="nav" data-view="rooms">诊室看板</button>
+        <button class="nav" data-view="leave">停诊改约</button>
+        <button class="nav" data-view="dashboard">管理驾驶舱</button>
+      </nav>
+      <div class="ai-note">
+        <strong>AI能力</strong>
+        <span>流量预测、候诊估算、时段推荐、自动改约、动态扩容建议</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">患者智能服务</h2>
+          <p id="pageSubtitle">根据患者偏好、候诊压力和医生负载推荐更合适的就诊安排。</p>
+        </div>
+        <div class="status-pill">本地演示版</div>
+      </header>
+
+      <section id="patient" class="view active">
+        <div class="grid two">
+          <section class="panel">
+            <h3>患者预约推荐</h3>
+            <div class="form-grid">
+              <label>科室<select id="recDepartment"></select></label>
+              <label>患者类型<select id="patientType"><option value="first">初诊</option><option value="followup">复诊</option></select></label>
+              <label>年龄<input id="patientAge" type="number" value="68" min="1" /></label>
+              <label>偏好时段<select id="preferredSlot"></select></label>
+            </div>
+            <button class="primary" id="recommendBtn">生成AI推荐</button>
+          </section>
+          <section class="panel explanation">
+            <h3>推荐依据</h3>
+            <p>系统综合患者年龄、科室高峰压力、医生平均问诊时长、剩余号源、诊室状态和历史流量，给出可解释的就诊建议。</p>
+            <div class="metric-row">
+              <div><span id="avgWait">--</span><small>平均候诊/min</small></div>
+              <div><span id="peakPressure">--</span><small>门诊压力</small></div>
+              <div><span id="idleRooms">--</span><small>空闲诊室/间</small></div>
+            </div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="section-head">
+            <h3>AI推荐结果</h3>
+            <span>优先展示等待短、余号足、避开高峰的方案</span>
+          </div>
+          <div id="aiSummary" class="ai-summary">正在生成AI解释...</div>
+          <div id="recommendations" class="cards"></div>
+        </section>
+      </section>
+
+      <section id="schedule" class="view">
+        <section class="panel">
+          <div class="section-head">
+            <h3>今日智能排班</h3>
+            <span>颜色越深表示预约压力越高</span>
+          </div>
+          <div id="scheduleGrid" class="schedule-grid"></div>
+        </section>
+      </section>
+
+      <section id="rooms" class="view">
+        <section class="panel">
+          <div class="section-head">
+            <h3>诊室实时状态看板</h3>
+            <span>状态变更会影响候诊预测</span>
+          </div>
+          <div id="roomBoard" class="room-board"></div>
+        </section>
+      </section>
+
+      <section id="leave" class="view">
+        <div class="grid two">
+          <section class="panel">
+            <h3>医生停诊/请假模拟</h3>
+            <label>医生<select id="leaveDoctor"></select></label>
+            <button class="danger" id="leaveBtn">分析影响并生成改约方案</button>
+          </section>
+          <section class="panel explanation">
+            <h3>患者服务目标</h3>
+            <p>系统优先保护已预约患者，按同科室、时间接近、等待较短、医生专长匹配生成改约方案。</p>
+          </section>
+        </div>
+        <section class="panel">
+          <h3>自动改约建议</h3>
+          <div id="leavePlans" class="plans"></div>
+        </section>
+      </section>
+
+      <section id="dashboard" class="view">
+        <section class="kpis">
+          <div class="kpi"><span id="dashWait">--</span><small>平均等待/min</small></div>
+          <div class="kpi"><span id="dashPressure">--</span><small>整体拥堵指数</small></div>
+          <div class="kpi"><span id="dashBusy">--</span><small>占用诊室/间</small></div>
+          <div class="kpi"><span id="dashIdle">--</span><small>空闲诊室/间</small></div>
+        </section>
+        <div class="grid two">
+          <section class="panel">
+            <h3>科室压力</h3>
+            <div id="deptPressure"></div>
+          </section>
+        <section class="panel">
+          <h3>AI管理建议</h3>
+          <div id="aiStatus" class="ai-status">AI状态检测中...</div>
+          <ul id="suggestions" class="suggestions"></ul>
+        </section>
+        </div>
+        <section class="panel">
+          <h3>运行事件</h3>
+          <div id="events" class="events"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+# Build outputs
+target/
+build/
+dist/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Office temporary files
+~$*
+*.tmp
+*.bak
+
+# Root-level course handouts and report drafts are kept local.
+/*.docx
+/*.pdf
+
+# Runtime logs
+*.log
